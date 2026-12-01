@@ -1,0 +1,306 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student profile, daily study target, gamification stats, distraction shield apps, and notification preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in personalized dashboard greetings."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address (private to owner)."
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Daily study goal in minutes (30 to 960)."
+        },
+        "weeklyChallengeTargetMinutes": {
+          "type": "integer",
+          "description": "Weekly study challenge target in minutes (60 to 5000)."
+        },
+        "focusPoints": {
+          "type": "integer",
+          "description": "Cumulative gamification focus points."
+        },
+        "currentStreakDays": {
+          "type": "integer",
+          "description": "Consecutive days studied."
+        },
+        "longestStreakDays": {
+          "type": "integer",
+          "description": "Personal record longest study streak in days."
+        },
+        "totalFocusMinutes": {
+          "type": "integer",
+          "description": "Lifetime cumulative focus minutes."
+        },
+        "lastStudyDate": {
+          "type": "string",
+          "description": "Date key (YYYY-MM-DD) of the most recent completed study session."
+        },
+        "unlockedBadges": {
+          "type": "array",
+          "description": "List of unlocked achievement badge identifiers."
+        },
+        "distractingApps": {
+          "type": "array",
+          "description": "List of Android package names selected for Deep Focus distraction nudges."
+        },
+        "quietHoursStartHour": {
+          "type": "integer",
+          "description": "Quiet hours start hour (0 to 23)."
+        },
+        "quietHoursEndHour": {
+          "type": "integer",
+          "description": "Quiet hours end hour (0 to 23)."
+        },
+        "remindersEnabled": {
+          "type": "boolean",
+          "description": "Whether smart study and break reminders are enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation (clients submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update (clients submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "dailyGoalMinutes",
+        "weeklyChallengeTargetMinutes",
+        "focusPoints",
+        "currentStreakDays",
+        "longestStreakDays",
+        "totalFocusMinutes",
+        "lastStudyDate",
+        "unlockedBadges",
+        "distractingApps",
+        "quietHoursStartHour",
+        "quietHoursEndHour",
+        "remindersEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudySubject": {
+      "title": "StudySubject",
+      "description": "A study subject with weekly goal, notes, revision schedule, and tracked study minutes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Subject name."
+        },
+        "colorHex": {
+          "type": "string",
+          "description": "Hex accent color for UI badges and charts."
+        },
+        "goalHoursPerWeek": {
+          "type": "integer",
+          "description": "Target hours per week for this subject."
+        },
+        "totalMinutesStudied": {
+          "type": "integer",
+          "description": "Total minutes studied for this subject."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Student revision notes for the subject."
+        },
+        "nextRevisionDate": {
+          "type": "string",
+          "description": "Next scheduled revision date (YYYY-MM-DD)."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["HIGH", "MEDIUM", "LOW"],
+          "description": "Subject priority level."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation (clients submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (clients submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "colorHex",
+        "goalHoursPerWeek",
+        "totalMinutesStudied",
+        "priority",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "An immutable completed or interrupted study focus session.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Associated subject document ID or empty string for general study."
+        },
+        "subjectName": {
+          "type": "string",
+          "description": "Display name of the studied subject."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["POMODORO_25_5", "POMODORO_50_10", "CUSTOM", "STOPWATCH", "DEEP_FOCUS"],
+          "description": "Timer mode used during the session."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Rounded studied minutes."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Exact studied seconds."
+        },
+        "targetMinutes": {
+          "type": "integer",
+          "description": "Planned session target in minutes (0 for open stopwatch)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["COMPLETED", "INTERRUPTED"],
+          "description": "Terminal outcome of the session."
+        },
+        "deepFocusUsed": {
+          "type": "boolean",
+          "description": "Whether Deep Focus mode was active."
+        },
+        "focusScore": {
+          "type": "integer",
+          "description": "Calculated focus score for the session (0 to 100)."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local date key in YYYY-MM-DD format."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was recorded."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "subjectId",
+        "subjectName",
+        "mode",
+        "durationMinutes",
+        "durationSeconds",
+        "targetMinutes",
+        "status",
+        "deepFocusUsed",
+        "focusScore",
+        "dateKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyPlan": {
+      "title": "StudyPlan",
+      "description": "AI-generated personalized daily study timetable, habit analysis, and recommendations.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Target date key (YYYY-MM-DD)."
+        },
+        "dailyGoalSummary": {
+          "type": "string",
+          "description": "AI summary of the day's study plan."
+        },
+        "habitAnalysis": {
+          "type": "string",
+          "description": "AI analysis of recent study habits and focus patterns."
+        },
+        "recommendations": {
+          "type": "array",
+          "description": "Actionable AI study improvement tips."
+        },
+        "blocks": {
+          "type": "array",
+          "description": "Ordered list of scheduled study and break blocks."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "dailyGoalSummary",
+        "habitAnalysis",
+        "recommendations",
+        "blocks",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile, goals, gamification stats, and settings."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/StudySubject" },
+      "description": "User's study subjects with notes and revision schedules."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "User's recorded study focus sessions."
+    },
+    "/users/{userId}/plans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlan" },
+      "description": "User's AI-generated daily study plans and timetables."
+    }
+  }
+}
