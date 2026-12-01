@@ -1,0 +1,6 @@
+{
+  "name": "Focus Flow",
+  "description": "AI-powered distraction elimination, deep focus timer, notification control, and study habit coaching system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
