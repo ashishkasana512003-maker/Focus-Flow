@@ -1,6 +1,0 @@
-{
-  "name": "Focus Flow AI",
-  "description": "AI-powered personal study companion with focus timer, deep focus distraction control, smart study planner, analytics, and gamification.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
